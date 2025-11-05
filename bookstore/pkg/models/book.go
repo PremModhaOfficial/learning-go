@@ -1,3 +1,4 @@
+// Package models
 package models
 
 import (
@@ -46,20 +47,20 @@ func GetAllBooks() []Book {
 	return result
 }
 
-func GetBookByID(Id int64) (*Book, error) {
+func GetBookByID(ID int64) (*Book, error) {
 	mu.RLock()
 	defer mu.RUnlock()
-	book, exists := books[Id]
+	book, exists := books[ID]
 	if !exists || book.DeletedAt != nil {
 		return nil, errors.New("book not found")
 	}
 	return book, nil
 }
 
-func DeleteBook(Id int64) (*Book, error) {
+func DeleteBook(ID int64) (*Book, error) {
 	mu.Lock()
 	defer mu.Unlock()
-	book, exists := books[Id]
+	book, exists := books[ID]
 	if !exists || book.DeletedAt != nil {
 		return nil, errors.New("book not found")
 	}

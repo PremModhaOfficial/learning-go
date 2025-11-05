@@ -4,7 +4,8 @@ cards/progress_report.org
 cards/report.md
 bookstore/.mcp/chroma_data
 
-bookstore/main
 .mcp/chroma_data
 bookstore/.mcp/chroma_data
 concor/.mcp/chroma_data/chroma.sqlite3
+bookstore/main
+*/**/.mcp/chroma_data
