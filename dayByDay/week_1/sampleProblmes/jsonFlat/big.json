@@ -1,0 +1,104 @@
+{
+  "root": {
+    "level1": {
+      "level2": {
+        "level3": {
+          "level4": {
+            "level5": {
+              "level6": {
+                "level7": {
+                  "level8": {
+                    "level9": {
+                      "level10": {
+                        "key1": "value1",
+                        "key2": 42,
+                        "key3": true,
+                        "key4": null,
+                        "array1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                        "object1": {
+                          "subkey1": "subvalue1",
+                          "subkey2": 99,
+                          "subarray": ["a", "b", "c"]
+                        }
+                      }
+                    },
+                    "another_key": "another_value",
+                    "nested_array": [
+                      {
+                        "item1": "test1",
+                        "item2": 123
+                      },
+                      {
+                        "item1": "test2",
+                        "item2": 456
+                      }
+                    ]
+                  }
+                },
+                "bool_array": [true, false, true],
+                "string_array": ["hello", "world", "json"]
+              }
+            },
+            "number_array": [100, 200, 300, 400, 500]
+          }
+        },
+        "deep_object": {
+          "deep1": {
+            "deep2": {
+              "deep3": {
+                "deep4": {
+                  "deep5": "deep_value"
+                }
+              }
+            }
+          }
+        }
+      },
+      "sibling1": "sibling_value1",
+      "sibling2": {
+        "sub_sibling": "sub_value"
+      }
+    },
+    "level1_sibling": {
+      "data": {
+        "type": "test",
+        "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+        "nested": {
+          "more_data": {
+            "even_more": {
+              "final": "end"
+            }
+          }
+        }
+      }
+    },
+    "large_array": [
+      {"id": 1, "name": "item1", "details": {"prop1": "val1", "prop2": "val2"}},
+      {"id": 2, "name": "item2", "details": {"prop1": "val3", "prop2": "val4"}},
+      {"id": 3, "name": "item3", "details": {"prop1": "val5", "prop2": "val6"}},
+      {"id": 4, "name": "item4", "details": {"prop1": "val7", "prop2": "val8"}},
+      {"id": 5, "name": "item5", "details": {"prop1": "val9", "prop2": "val10"}},
+      {"id": 6, "name": "item6", "details": {"prop1": "val11", "prop2": "val12"}},
+      {"id": 7, "name": "item7", "details": {"prop1": "val13", "prop2": "val14"}},
+      {"id": 8, "name": "item8", "details": {"prop1": "val15", "prop2": "val16"}},
+      {"id": 9, "name": "item9", "details": {"prop1": "val17", "prop2": "val18"}},
+      {"id": 10, "name": "item10", "details": {"prop1": "val19", "prop2": "val20"}}
+    ],
+    "mixed_types": {
+      "string": "example",
+      "number": 12345,
+      "boolean": false,
+      "null_value": null,
+      "array_of_objects": [
+        {"key": "value1"},
+        {"key": "value2"},
+        {"key": "value3"}
+      ],
+      "nested_mixed": {
+        "inner_string": "inner",
+        "inner_number": 678,
+        "inner_array": [1, "two", true, null]
+      }
+    }
+  }
+}

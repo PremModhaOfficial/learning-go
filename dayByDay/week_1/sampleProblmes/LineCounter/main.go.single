@@ -1,0 +1,72 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+var result = make(map[string]int)
+
+func countDir(dir string) {
+	files, err := os.ReadDir(dir)
+	if err != nil {
+		log.Printf("cannot read dir %s: %s", dir, err)
+		return
+	}
+
+	for _, file := range files {
+		fullPath := filepath.Join(dir, file.Name())
+		if file.IsDir() {
+			countDir(fullPath)
+		} else {
+			countLines(fullPath)
+		}
+	}
+}
+
+func main() {
+	path := flag.String("p", "", "parent dir or file to count lines")
+
+	flag.Parse()
+
+	if *path == "" {
+		log.Fatalf("no File / Directory Specified")
+	}
+
+	if strings.HasPrefix(*path, "~") {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			log.Fatalf("cannot get home dir: %s", err)
+		}
+		*path = filepath.Join(home, (*path)[1:])
+	}
+
+	info, err := os.Stat(*path)
+	if err != nil {
+		log.Fatalf("no info!: %s", err)
+	}
+
+	if info.IsDir() {
+		countDir(*path)
+	} else {
+		countLines(*path)
+	}
+
+	for file, lines := range result {
+		fmt.Printf("%s: %d lines\n", file, lines)
+	}
+}
+
+func countLines(s string) {
+	b, err := os.ReadFile(s)
+	if err != nil {
+		log.Printf("cannot read file %s: %s", s, err)
+		return
+	}
+
+	result[s] = len(strings.Split(string(b), "\n"))
+}

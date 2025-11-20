@@ -1,0 +1,93 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"math"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+)
+
+var result = make(map[string]int)
+
+func main() {
+	path := flag.String("path", "./", "path to the dir/file")
+
+	flag.Parse()
+
+	fmt.Printf("Starting To Conunt Lines from %s\n", *path)
+
+	// list of files
+
+	findAllFilePaths(*path)
+
+	fastCount(result)
+	for k, v := range result {
+		fmt.Println(k, v)
+	}
+}
+
+func fastCount(result map[string]int) {
+	// dont need sync because the maps goroutines will not read from the same location
+	wg := new(sync.WaitGroup)
+
+	type msg struct {
+		fname string
+		count int
+	}
+
+	send := make(chan msg, int(math.Sqrt(float64(len(result)))))
+	defer close(send)
+
+	wg.Add(1)
+	go func(recive chan msg) {
+		defer wg.Done()
+		for m := range recive {
+			result[m.fname] = m.count
+		}
+	}(send)
+
+	for k := range result {
+		wg.Add(1)
+		go func(k string) {
+			defer wg.Done()
+			send <- msg{k, countLines(k)}
+		}(k)
+	}
+
+	wg.Wait()
+}
+
+func countLines(k string) int {
+	b, err := os.ReadFile(k)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	return len(strings.Split(string(b), "\n"))
+}
+
+func findAllFilePaths(path string) {
+	info, err := os.Stat(path)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	if info.IsDir() {
+		dir, err := os.ReadDir(path)
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		for _, nestedDir := range dir {
+			findAllFilePaths(filepath.Join(path, nestedDir.Name()))
+		}
+
+	} else {
+		absPath, _ := filepath.Abs(path)
+		result[absPath] = -1
+	}
+}
