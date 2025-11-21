@@ -1,0 +1,14 @@
+package main
+
+import "fmt"
+
+func main() {
+	var ch chan int
+
+	fmt.Printf("Channel Value: %v", ch)
+
+	fmt.Printf("Writing To the channel")
+	ch <- 23
+
+	fmt.Println("UNREACHABEL")
+}

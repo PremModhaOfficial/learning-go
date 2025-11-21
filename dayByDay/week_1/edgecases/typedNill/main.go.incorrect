@@ -1,0 +1,19 @@
+package main
+
+import "fmt"
+
+func main() {
+	res := getPointer()
+
+	if res != nil {
+		fmt.Println("NIL")
+	} else {
+		fmt.Println("Not Nill")
+	}
+}
+
+func getPointer() any {
+	var p *int = nil
+
+	return p
+}

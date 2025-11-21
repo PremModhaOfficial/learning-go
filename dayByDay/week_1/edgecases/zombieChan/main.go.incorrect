@@ -1,0 +1,18 @@
+package main
+
+import "fmt"
+
+func main() {
+	ch := make(chan int, 2)
+
+	ch <- 2
+	ch <- 2
+	close(ch)
+
+	fmt.Println("Reading from closed chan")
+
+	for {
+		val := <-ch
+		fmt.Printf("Recived :%d\n", val)
+	}
+}

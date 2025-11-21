@@ -1,0 +1,18 @@
+package main
+
+import "fmt"
+
+func main() {
+	a := []int{1, 2, 3}
+	b := a[:1:1] // Limit capacity to 1 using a[low:high:max]
+
+	fmt.Println("Before append:")
+	fmt.Println("a:", a) // [1, 2, 3]
+	fmt.Println("b:", b) // [1]
+
+	b = append(b, 99) // This forces a new allocation
+
+	fmt.Println("\nAfter append:")
+	fmt.Println("a:", a) // [1, 2, 3] - unchanged!
+	fmt.Println("b:", b) // [1, 99]
+}

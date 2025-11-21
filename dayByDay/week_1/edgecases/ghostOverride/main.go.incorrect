@@ -1,0 +1,21 @@
+package main
+
+import "fmt"
+
+func main() {
+	a := []int{1, 2, 3}
+	b := a[:1]
+
+	fmt.Println("Before append:")
+	fmt.Println("a:", a)
+	fmt.Println("b:", b)
+
+	b = append(b, 99)
+	b = append(b, 99)
+	b = append(b, 99)
+	b = append(b, 99)
+
+	fmt.Println("\nAfter append:")
+	fmt.Println("a:", a) // [1, 99, 99]
+	fmt.Println("b:", b) // [1, 99, 99, 99, 99]
+}
